@@ -132,7 +132,7 @@ export class DeploymentConfig {
     return [
       '/api/archive',      // All archive operations
       '/api/app-settings', // App settings management
-      // Add more sensitive endpoints here as needed
+      '/api/person-graph-optimized/config', // Runtime config changes
     ];
   }
 

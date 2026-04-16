@@ -58,10 +58,10 @@ export class ServerInfoService {
       };
     }
 
-    // Add database status
+    // Add database status - redact file path in web mode
     response.database = {
       isInitialized: this.cbdbConnectionService.isConnected(),
-      location: this.cbdbConnectionService.isConnected()
+      location: this.cbdbConnectionService.isConnected() && !this.deploymentConfig.isWeb()
         ? this.configService.get('CBDB_PATH')
         : undefined
     };
@@ -87,8 +87,16 @@ export class ServerInfoService {
 
   /**
    * Get system information for debugging
+   * Redacts sensitive details in web deployment mode
    */
   getSystemInfo(): any {
+    if (this.deploymentConfig.isWeb()) {
+      return {
+        platform: os.platform(),
+        nodeVersion: process.version,
+      };
+    }
+
     return {
       platform: os.platform(),
       arch: os.arch(),

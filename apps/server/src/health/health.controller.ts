@@ -8,11 +8,15 @@ import {
 } from '@cbdb/core';
 import { HealthService } from './health.service';
 import { envConfig } from '../config/env.config';
+import { DeploymentConfig } from '../config/deployment.config';
 
 @ApiTags('Health')
 @Controller(HealthControllerAPI.CONTROLLER_PATH)
 export class HealthController {
-  constructor(private readonly healthService: HealthService) {}
+  constructor(
+    private readonly healthService: HealthService,
+    private readonly deploymentConfig: DeploymentConfig,
+  ) {}
 
   /**
    * Basic health check
@@ -27,6 +31,9 @@ export class HealthController {
   async checkHealth(): Promise<HealthCheckResponse> {
     const result = await this.healthService.checkHealth({ includeDetails: false });
 
+    // Redact file paths in web deployment mode
+    const isWeb = this.deploymentConfig.isWeb();
+
     return new HealthCheckResponse(
       result.healthy ? 'ok' : 'error',
       result.timestamp,
@@ -36,11 +43,11 @@ export class HealthController {
       result.databases ? {
         cbdbDatabase: {
           status: result.databases.cbdb ? 'connected' : 'disconnected',
-          path: envConfig.CBDB_PATH
+          path: isWeb ? undefined : envConfig.CBDB_PATH
         },
         appDatabase: {
           status: result.databases.app ? 'connected' : 'disconnected',
-          path: envConfig.APP_DB_PATH
+          path: isWeb ? undefined : envConfig.APP_DB_PATH
         }
       } : undefined,
       result.memoryUsage ? {
@@ -91,12 +98,12 @@ export class HealthController {
       query?.includeServices !== false && result.databases ? {
         cbdbDatabase: {
           status: result.databases.cbdb ? 'connected' : 'disconnected',
-          path: envConfig.CBDB_PATH,
+          path: this.deploymentConfig.isWeb() ? undefined : envConfig.CBDB_PATH,
           tables: result.databases.cbdb ? 91 : undefined // Known number of CBDB tables
         },
         appDatabase: {
           status: result.databases.app ? 'connected' : 'disconnected',
-          path: envConfig.APP_DB_PATH
+          path: this.deploymentConfig.isWeb() ? undefined : envConfig.APP_DB_PATH
         }
       } : undefined,
       query?.includeResources !== false && result.memoryUsage ? {

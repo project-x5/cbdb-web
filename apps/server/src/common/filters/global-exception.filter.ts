@@ -37,16 +37,22 @@ export class GlobalExceptionFilter implements ExceptionFilter {
         details = (exceptionResponse as any).error || (exceptionResponse as any).details;
       }
     } else if (exception instanceof Error) {
-      // Handle regular errors
-      message = exception.message;
-      details = {
-        name: exception.name,
-        stack: process.env.NODE_ENV === 'development' ? exception.stack : undefined,
-      };
+      // Handle regular errors - only expose details in development
+      if (process.env.NODE_ENV === 'development') {
+        message = exception.message;
+        details = {
+          name: exception.name,
+          stack: exception.stack,
+        };
+      } else {
+        message = 'Internal server error';
+      }
     } else {
-      // Handle unknown errors
-      message = 'Unknown error occurred';
-      details = exception;
+      // Handle unknown errors - never expose raw exception objects
+      message = process.env.NODE_ENV === 'development'
+        ? 'Unknown error occurred'
+        : 'Internal server error';
+      details = process.env.NODE_ENV === 'development' ? exception : undefined;
     }
 
     // Log the error
