@@ -42,6 +42,7 @@ export const PROTECTED_ENDPOINTS = {
   WEB_RESTRICTED: [
     '/api/archive',      // File system operations
     '/api/app-settings', // Application settings
+    '/api/person-graph-optimized/config', // Runtime config changes
   ],
 
   /** Error message for restricted endpoints */
