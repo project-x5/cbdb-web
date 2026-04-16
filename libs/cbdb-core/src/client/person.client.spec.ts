@@ -42,7 +42,7 @@ describe('PersonClient Endpoints', () => {
     it('should return list results for Wang Anshi', async () => {
       const response = await client.list({
         name: 'Wang Anshi',
-        limit: "10"
+        limit: 10
       });
 
       expect(response).toBeDefined();
@@ -54,7 +54,7 @@ describe('PersonClient Endpoints', () => {
     it('should work through CbdbClient', async () => {
       const response = await cbdbClient.person.list({
         name: 'Wang Anshi',
-        limit: "5"
+        limit: 5
       });
 
       expect(response).toBeDefined();
@@ -139,8 +139,8 @@ describe('PersonClient Endpoints', () => {
   describe('list with dynasty filter', () => {
     it('should return people from Song dynasty', async () => {
       const response = await client.list({
-        dynastyCode: "15", // Song Dynasty
-        limit: "10"
+        dynastyCode: 15, // Song Dynasty
+        limit: 10
       });
 
       expect(response).toBeDefined();
@@ -152,9 +152,9 @@ describe('PersonClient Endpoints', () => {
   describe('list with year range', () => {
     it('should return people from year range', async () => {
       const response = await client.list({
-        startYear: "1000",
-        endYear: "1100",
-        limit: "10"
+        startYear: 1000,
+        endYear: 1100,
+        limit: 10
       });
 
       expect(response).toBeDefined();
@@ -167,9 +167,9 @@ describe('PersonClient Endpoints', () => {
     it.skip('should perform complex search with multiple criteria', async () => {
       const response = await client.search({
         name: 'Wang',
-        dynastyCode: "15",
-        yearFrom: "1000",
-        yearTo: "1100",
+        dynastyCode: 15,
+        yearFrom: 1000,
+        yearTo: 1100,
         limit: 10
       });
 

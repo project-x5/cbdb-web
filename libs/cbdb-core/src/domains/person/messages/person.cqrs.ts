@@ -8,7 +8,7 @@
  * NOTE: CBDB is read-only. All CBDB operations are Queries.
  */
 
-import { IsOptional, IsString, IsNumberString, IsBoolean, Min, Max, ArrayMaxSize, IsNumber } from 'class-validator';
+import { IsOptional, IsString, IsBoolean, Min, Max, ArrayMaxSize, IsNumber } from 'class-validator';
 import { PersonModel } from '../models/person.model';
 import { PersonSuggestionDataView } from '../views/person-suggestion.data-view';
 import {
@@ -45,17 +45,17 @@ export class PersonSearchQuery {
   name?: string;
 
   @IsOptional()
-  @IsNumberString()
-  dynastyCode?: string;
+  @IsNumber()
+  dynastyCode?: number;
 
   @IsOptional()
   @IsString()
   gender?: 'male' | 'female';
 
   @IsOptional()
-  @IsNumberString()
+  @IsNumber()
   @Min(0)
-  offset?: string;
+  offset?: number;
 
   @IsOptional()
   @IsNumber()
@@ -64,12 +64,12 @@ export class PersonSearchQuery {
   limit?: number;
 
   @IsOptional()
-  @IsNumberString()
-  yearFrom?: string;
+  @IsNumber()
+  yearFrom?: number;
 
   @IsOptional()
-  @IsNumberString()
-  yearTo?: string;
+  @IsNumber()
+  yearTo?: number;
 
   @IsOptional()
   accurate?: boolean;
@@ -92,28 +92,31 @@ export class PersonListQuery {
   name?: string;
 
   @IsOptional()
-  @IsNumberString()
-  dynastyCode?: string;
+  @IsNumber()
+  dynastyCode?: number;
 
   @IsOptional()
   @IsString()
   gender?: 'male' | 'female';
 
   @IsOptional()
-  @IsNumberString()
-  start?: string;  // offset
+  @IsNumber()
+  @Min(0)
+  start?: number;  // offset
 
   @IsOptional()
-  @IsNumberString()
-  limit?: string;
+  @IsNumber()
+  @Min(1)
+  @Max(1000)  // Max 1000 records per request
+  limit?: number;
 
   @IsOptional()
-  @IsNumberString()
-  startYear?: string;
+  @IsNumber()
+  startYear?: number;
 
   @IsOptional()
-  @IsNumberString()
-  endYear?: string;
+  @IsNumber()
+  endYear?: number;
 
   @IsOptional()
   accurate?: boolean;

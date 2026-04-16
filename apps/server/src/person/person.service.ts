@@ -112,10 +112,10 @@ export class PersonService {
    * Uses PersonSearchQuery from CQRS pattern
    */
   async searchByName(query: PersonSearchQuery): Promise<PersonSearchResult> {
-    const { offset = '0', limit = 100, name = '', accurate } = query;
+    const { offset = 0, limit = 100, name = '', accurate } = query;
 
     // Defensive checks (in case DTO validation is bypassed)
-    const startNum = Math.max(0, parseInt(offset, 10) || 0);
+    const startNum = Math.max(0, offset || 0);
     const limitNum = Math.min(
       limit || PAGINATION_DEFAULTS.DEFAULT_LIMIT,
       PAGINATION_DEFAULTS.MAX_LIMIT
@@ -214,17 +214,17 @@ export class PersonService {
       startYear,
       endYear,
       gender,
-      start = '0',
-      limit = '100'
+      start = 0,
+      limit = 100
     } = query;
-    const startNum = Math.max(0, parseInt(start, 10) || 0);
+    const startNum = Math.max(0, start || 0);
     const limitNum = Math.min(
-      parseInt(limit || '100', 10) || PAGINATION_DEFAULTS.DEFAULT_LIMIT,
+      limit || PAGINATION_DEFAULTS.DEFAULT_LIMIT,
       PAGINATION_DEFAULTS.MAX_LIMIT
     );
-    const dynastyNum = dynastyCode ? parseInt(dynastyCode, 10) : undefined;
-    const startYearNum = startYear ? parseInt(startYear, 10) : undefined;
-    const endYearNum = endYear ? parseInt(endYear, 10) : undefined;
+    const dynastyNum = dynastyCode || undefined;
+    const startYearNum = startYear || undefined;
+    const endYearNum = endYear || undefined;
 
     // If searching by name with additional filters, use the combined method
     if (name && (dynastyNum !== undefined || (startYearNum !== undefined && endYearNum !== undefined) || gender !== undefined)) {

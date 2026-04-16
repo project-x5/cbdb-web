@@ -26,7 +26,7 @@ describe('PersonClient', () => {
     it('should list people with name filter - exact match', async () => {
       const request: PersonListQuery = {
         name: '王安石',
-        limit: "10"
+        limit: 10
       };
 
       const result = await client.list(request);
@@ -44,8 +44,8 @@ describe('PersonClient', () => {
     it('should list people with name filter - partial match', async () => {
       const request: PersonListQuery = {
         name: '王',
-        limit: "10",
-        start: "0"
+        limit: 10,
+        start: 0
       };
 
       const result = await client.list(request);
@@ -66,16 +66,16 @@ describe('PersonClient', () => {
     it('should handle pagination', async () => {
       const firstRequest: PersonListQuery = {
         name: '李',
-        limit: "5",
-        start: "0"
+        limit: 5,
+        start: 0
       };
 
       const firstPage = await client.list(firstRequest);
 
       const secondRequest: PersonListQuery = {
         name: '李',
-        limit: "5",
-        start: "5"
+        limit: 5,
+        start: 5
       };
 
       const secondPage = await client.list(secondRequest);
@@ -213,9 +213,9 @@ describe('PersonClient', () => {
     it('should list people filtered by dynasty', async () => {
       // Dynasty code 15 is Song Dynasty (宋)
       const request: PersonListQuery = {
-        dynastyCode: "15",
-        limit: "10",
-        start: "0"
+        dynastyCode: 15,
+        limit: 10,
+        start: 0
       };
 
       const result = await client.list(request);
@@ -234,10 +234,10 @@ describe('PersonClient', () => {
   describe('list with year range', () => {
     it('should list people within year range', async () => {
       const request: PersonListQuery = {
-        startYear: "1000",
-        endYear: "1100",
-        limit: "10",
-        start: "0"
+        startYear: 1000,
+        endYear: 1100,
+        limit: 10,
+        start: 0
       };
 
       const result = await client.list(request);
@@ -259,12 +259,12 @@ describe('PersonClient', () => {
   describe('search (complex)', () => {
     it('should perform complex search with multiple filters', async () => {
       const request: PersonSearchQuery = {
-        dynastyCode: "15",
-        yearFrom: "1000",
-        yearTo: "1100",
+        dynastyCode: 15,
+        yearFrom: 1000,
+        yearTo: 1100,
         gender: 'male',
         limit: 10,
-        offset: "0"
+        offset: 0
       };
 
       const result = await client.search(request);
@@ -334,7 +334,7 @@ describe('PersonClient', () => {
 
       const request: PersonListQuery = {
         name: 'test',
-        limit: "10"
+        limit: 10
       };
 
       await expect(
@@ -347,7 +347,7 @@ describe('PersonClient', () => {
       // This is expected behavior from the API
       const request: PersonListQuery = {
         name: '',
-        limit: "10"
+        limit: 10
       };
 
       const result = await client.list(request);
@@ -363,7 +363,7 @@ describe('PersonClient', () => {
 
       const request: PersonListQuery = {
         name: '王',
-        limit: "10"
+        limit: 10
       };
 
       await client.list(request);
